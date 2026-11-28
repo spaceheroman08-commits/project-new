@@ -10,7 +10,10 @@ jobs:
           distribution: temurin
           java-version: 17
       - uses: android-actions/setup-android@v3
-      - uses: gradle/actions/setup-gradle@v4
+            - uses: actions/checkout@v4
+      - run: |
+          unzip -oq ScreenScanAndroid-1.zip
+          cp -r ScreenScanAndroid/. .
         with:
           gradle-version: 8.5
       - run: gradle assembleDebug --no-daemon
